@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reviews | Haven Interiors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Original Palette Preserved */
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(12, 44, 85, 0.08);
+  
+  /* Spacing & Radius */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --sidebar-width: 260px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  /* Subtle texture overlay */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(98, 159, 173, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(12, 44, 85, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* TYPOGRAPHY UTILS */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand {
+  font-size: 26px;
+  color: var(--text-primary);
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--accent-color);
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.7;
+}
+
+.nav-item:hover {
+  background: rgba(98, 159, 173, 0.15);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(12, 44, 85, 0.2);
+}
+
+.nav-item.active svg {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 20px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(197, 48, 48, 0.08);
+  border: none;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  max-width: 1600px;
+  transition: margin 0.4s ease;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.menu-btn {
+  display: none; /* Hidden on desktop */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: 0.2s;
+}
+
+.menu-btn:hover {
+  background: #fff;
+}
+
+.header-title h1 {
+  font-size: 36px;
+  color: var(--text-primary);
+}
+
+/* CARD STYLES */
+.section-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 24px;
+}
+
+/* FORM STYLES */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.8);
+  font-size: 15px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'Manrope', sans-serif;
+}
+
+input:focus, textarea:focus {
+  background: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(98, 159, 173, 0.1);
+}
+
+/* STAR RATING */
+.star-rating {
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.star {
+  width: 32px;
+  height: 32px;
+  fill: #e0e0e0;
+  transition: transform 0.2s, fill 0.2s;
+}
+
+.star.active, .star:hover {
+  fill: #ffc107; /* Gold */
+  transform: scale(1.1);
+}
+.star:hover {
+  filter: drop-shadow(0 0 6px rgba(255,193,7,0.6));
+}
+
+
+/* BUTTONS */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.submit-btn:hover {
+  background: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(98, 159, 173, 0.3);
+}
+
+.msg {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+/* REVIEW LIST */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(255,255,255,0.6);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: 0.3s;
+  animation: fadeIn 0.5s ease;
+}
+
+.review-item:hover {
+  background: #fff;
+  transform: translateX(4px);
+}
+
+.reviewer-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 2px solid #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.reviewer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reviewer-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.review-stars {
+  font-size: 14px;
+  color: #ffc107;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== CUSTOM SELECT ===== */
+select {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.8);
+  font-size: 15px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.3s ease;
+  appearance: none; /* remove default arrow */
+  cursor: pointer;
+
+  /* custom arrow */
+  background-image: url("data:image/svg+xml,%3Csvg fill='%230C2C55' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+/* focus effect */
+select:focus {
+  background: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(98, 159, 173, 0.1);
+}
+
+/* hover */
+select:hover {
+  border-color: var(--accent-color);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .header-title h1 {
+    font-size: 26px;
+  }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PAGE FADE IN ===== */
+body {
+  animation: pageEnter 0.6s ease forwards;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FORM STAGGER LOAD ===== */
+.section-card:first-of-type .form-group {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: formFade 0.5s ease forwards;
+}
+
+.section-card:first-of-type .form-group:nth-child(1){ animation-delay: 0.2s; }
+.section-card:first-of-type .form-group:nth-child(2){ animation-delay: 0.3s; }
+.section-card:first-of-type .form-group:nth-child(3){ animation-delay: 0.4s; }
+
+@keyframes formFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STAR POP EFFECT ===== */
+.star.active {
+  animation: starPop 0.25s ease;
+}
+@keyframes starPop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1.1); }
+}
+
+/* ===== REVIEW CARD HOVER FLOAT ===== */
+.review-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.review-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== NEW REVIEW SLIDE IN ===== */
+@keyframes reviewSlide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== BUTTON PRESS ANIMATION ===== */
+.submit-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== PAGE FADE IN ===== */
+body {
+  animation: pageEnter 0.6s ease forwards;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER REVEAL ===== */
+.header-title {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: headerReveal 0.6s ease forwards;
+  animation-delay: 0.1s;
+}
+@keyframes headerReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FORM STAGGER LOAD ===== */
+.section-card:first-of-type .form-group {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: formFade 0.5s ease forwards;
+}
+.section-card:first-of-type .form-group:nth-child(1){ animation-delay: 0.2s; }
+.section-card:first-of-type .form-group:nth-child(2){ animation-delay: 0.3s; }
+.section-card:first-of-type .form-group:nth-child(3){ animation-delay: 0.4s; }
+
+@keyframes formFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== INPUT LIFT ===== */
+input:focus, textarea:focus {
+  transform: translateY(-2px);
+}
+
+/* ===== STAR POP ===== */
+.star.active {
+  animation: starPop 0.25s ease;
+}
+@keyframes starPop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1.1); }
+}
+
+/* ===== STAR HOVER GLOW ===== */
+.star:hover {
+  filter: drop-shadow(0 0 6px rgba(255,193,7,0.6));
+}
+
+/* ===== BUTTON SHINE ===== */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: 0.6s;
+}
+.submit-btn:hover::after {
+  left: 100%;
+}
+.submit-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== REVIEW CARD FLOAT ===== */
+.review-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.review-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== AVATAR BOUNCE ===== */
+.reviewer-avatar {
+  transition: transform 0.3s ease;
+}
+.review-item:hover .reviewer-avatar {
+  transform: scale(1.1) rotate(3deg);
+}
+
+/* ===== NEW REVIEW SLIDE ===== */
+@keyframes reviewSlide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== SUCCESS POP ===== */
+.msg.success {
+  animation: successPop 0.4s ease;
+}
+@keyframes successPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <!-- Logo Icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+    </svg>
+    <span>Customer Panel</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="customer-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      Dashboard
+    </a>
+    <a href="customer-request.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4h2v4zm3-4h-2V7h2v6zm-6 0H7V7h2v6z"/></svg>
+      Design Request
+    </a>
+    <a href="find-designers.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Find Designers
+    </a>
+    <a href="customer-payments.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      Payments
+    </a>
+    <a href="customer-messages.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      Messages
+    </a>
+    <a href="customer-notifications.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      Notifications
+    </a>
+    <a href="customer-reviews.html" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      Reviews
+    </a>
+    <a href="customer-profile.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- ========== MAIN ========== -->
+<div class="main-content">
+
+  <div class="header">
+    <button class="menu-btn" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+    <div class="header-title">
+      <h1>Reviews & Feedback</h1>
+    </div>
+  </div>
+
+  <!-- REVIEW FORM -->
+  <div class="section-card">
+    <div class="review-header" style="margin-bottom:20px;">
+        <h3>Submit a Review</h3>
+    </div>
+
+    <div class="form-group">
+  <label>Select Completed Project</label>
+  <select id="projectSelect"></select>
+</div>
+
+    <div class="form-group">
+      <label>Rating</label>
+      <!-- Interactive Star Rating -->
+      <input type="hidden" id="rating" value="0">
+      <div class="star-rating" id="starRating">
+        <svg class="star" viewBox="0 0 24 24" onclick="setRating(1)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" onclick="setRating(2)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" onclick="setRating(3)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" onclick="setRating(4)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" onclick="setRating(5)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Your Feedback</label>
+      <textarea id="feedback" rows="4" placeholder="Share your experience with the designer..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+    <p id="msg" class="msg"></p>
+  </div>
+
+  <!-- REVIEW HISTORY -->
+  <div class="section-card">
+    <h3 style="margin-bottom:20px;">Your Previous Reviews</h3>
+    <div class="review-list" id="reviewsList">
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+
+function toggleSidebar(){
+  sidebar.classList.toggle("active");
+}
+
+// Star Rating Logic
+function setRating(value) {
+  const input = document.getElementById("rating");
+  const stars = document.querySelectorAll(".star");
+  
+  input.value = value;
+  
+  stars.forEach((star, index) => {
+    if (index < value) {
+      star.classList.add("active");
+    } else {
+      star.classList.remove("active");
+    }
+  });
+}
+
+async function submitReview() {
+  const token = localStorage.getItem("token");
+
+  const select = document.getElementById("projectSelect");
+  const projectId = select.value;
+  const designerId = select.options[select.selectedIndex]
+                      .getAttribute("data-designer");
+
+  const rating = document.getElementById("rating").value;
+  const feedback = document.getElementById("feedback").value;
+  const msg = document.getElementById("msg");
+
+  if (!projectId || rating === "0" || !feedback) {
+    msg.style.color = "red";
+    msg.textContent = "Please select project and rating.";
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/reviews", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        projectId,
+        designerId,
+        rating,
+        comment: feedback
+      })
+    });
+
+    if (response.ok) {
+      msg.style.color = "green";
+      msg.textContent = "Review submitted successfully!";
+      loadReviews();
+    }
+
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+async function loadReviews(){
+  const token = localStorage.getItem("token");
+
+  const response = await fetch("http://localhost:5000/api/reviews/customer", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const reviews = await response.json();
+  const list = document.getElementById("reviewsList");
+  list.innerHTML = "";
+
+  reviews.forEach(review => {
+    const starString = "⭐".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+    const div = document.createElement("div");
+    div.className="review-item";
+
+    div.innerHTML = `
+      <div class="review-content">
+        <div class="review-header">
+          <div class="reviewer-name">${review.designer.name}</div>
+          <div class="review-stars">${starString}</div>
+        </div>
+        <p class="review-text">${review.comment}</p>
+      </div>
+    `;
+
+    list.appendChild(div);
+  });
+}
+loadReviews();
+loadCompletedProjects();
+
+async function loadCompletedProjects() {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch("http://localhost:5000/api/customer/requests", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  const projects = await response.json();
+
+  const select = document.getElementById("projectSelect");
+  select.innerHTML = "";
+
+  projects
+  .filter(p => p.status === "COMPLETED")
+  .forEach(project => {
+    select.innerHTML += `
+      <option value="${project._id}" 
+              data-designer="${project.assignedDesigner._id}">
+        ${project.roomType} - ${project.assignedDesigner.name}
+      </option>
+    `;
+  });
+}
+
+function logout(){
+  localStorage.removeItem("token");
+  alert("Logged out successfully");
+  window.location.href="login.html";
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.animation = "fadeIn 0.6s ease forwards";
+    }
+  });
+},{threshold:0.2});
+
+document.querySelectorAll('.review-item').forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>

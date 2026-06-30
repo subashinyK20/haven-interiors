@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login | Haven Interiors</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --accent-hover: #296374;
+  --border-color: #d6d6bf;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg-color);
+  padding:80px 20px;
+  display:flex;
+  justify-content:center;
+}
+
+/* MAIN CARD */
+.login-card{
+  max-width:900px;
+  width:100%;
+  display:flex;
+  border-radius:24px;
+  overflow:hidden;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.5);
+  box-shadow:0 35px 90px rgba(0,0,0,0.08);
+  animation: fadeUp 1s ease forwards;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* IMAGE SIDE */
+.card-image{
+  flex:1;
+  background:url('/images/design4.jpg') center/cover no-repeat;
+  min-height:520px;
+  animation: zoomSlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes zoomSlow{
+  from{transform:scale(1)}
+  to{transform:scale(1.06)}
+}
+
+/* FORM SIDE */
+.card-form{
+  flex:1;
+  padding:35px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;      /* CENTER HORIZONTALLY */
+}
+
+#loginForm{
+  width:100%;
+  max-width:320px;
+}
+
+
+.card-form img{
+  width:120px;
+  margin-bottom:15px;
+  display:block;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+
+h2{
+  font-family:var(--font-heading);
+  font-size:2rem;
+  color:var(--text-primary);
+  margin-bottom:6px;
+}
+
+.sub{
+  color:var(--text-secondary);
+  font-size:0.85rem;
+  margin-bottom:30px;
+}
+
+/* Inputs */
+label{
+  font-size:0.85rem;
+  color:var(--text-secondary);
+  font-weight:600;
+}
+
+.input{
+  width:100%;
+  padding:14px 15px;
+  border-radius:8px;
+  border:2px solid var(--border-color);
+  margin-bottom:22px;
+  font-size:1rem;
+  color:var(--text-primary);
+  background:rgba(255,255,255,0.6);
+  transition:all 0.35s ease;
+  transform:translateY(0);
+}
+
+.input:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(98,159,173,0.15);
+}
+
+.input:focus{
+  outline:none;
+  border-color:var(--accent-color);
+  box-shadow:0 12px 25px rgba(98,159,173,0.25);
+  transform:scale(1.03);
+}
+
+
+/* Button */
+.btn{
+  width:100%;
+  padding:14px;
+  background:var(--text-primary);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:var(--accent-color);
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(41,99,116,0.35);
+}
+
+#msg{margin-top:12px;font-size:0.9rem}
+
+.link{
+  margin-top:20px;
+  font-size:0.9rem;
+  color:var(--text-secondary);
+}
+
+.link a{
+  color:var(--text-primary);
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .login-card{flex-direction:column}
+  .card-image{height:240px}
+}
+@keyframes fadeSlide {
+  from {
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+h2{
+  animation:fadeSlide 1s ease forwards;
+}
+
+label, .input {
+  animation:fadeSlide 0.8s ease forwards;
+}
+
+label:nth-of-type(2),
+.input:nth-of-type(2){
+  animation-delay:0.2s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+  
+  <div class="card-image"></div>
+
+  <div class="card-form">
+    <img src="images/logo2.png" alt="Logo">
+    <h2>Welcome Back</h2>
+    <p class="sub">Admin • Designer • Customer</p>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" required class="input"/>
+
+      <label>Password</label>
+      <input id="password" type="password" required class="input"/>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div id="msg"></div>
+    <p class="link">New user? <a href="register.html">Register</a></p>
+  </div>
+
+</div>
+
+<!-- LOGIN LOGIC SAME -->
+<script>
+const form = document.getElementById("loginForm");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.textContent = "Logging in...";
+
+  try {
+    const res = await fetch("http://localhost:5000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      msg.style.color = "red";
+      msg.textContent = data.message || "Login failed";
+      return;
+    }
+
+    localStorage.setItem("token", data.token);
+    msg.style.color = "green";
+    msg.textContent = "Login successful! Redirecting...";
+
+    setTimeout(() => {
+      if (data.role === "admin") window.location.href = "admin-dashboard.html";
+      else if (data.role === "designer") window.location.href = "designer-dashboard.html";
+      else window.location.href = "customer-dashboard.html";
+    }, 800);
+
+  } catch (err) {
+    msg.style.color = "red";
+    msg.textContent = "Server error";
+  }
+});
+</script>
+
+</body>
+</html>

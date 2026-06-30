@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Design Request | Haven Interiors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Original Palette Preserved */
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(12, 44, 85, 0.08);
+  
+  /* Spacing & Radius */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --sidebar-width: 260px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  /* Subtle texture overlay */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(98, 159, 173, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(12, 44, 85, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* TYPOGRAPHY UTILS */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand {
+  font-size: 26px;
+  color: var(--text-primary);
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--accent-color);
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.7;
+}
+
+.nav-item:hover {
+  background: rgba(98, 159, 173, 0.15);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(12, 44, 85, 0.2);
+}
+
+.nav-item.active svg {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 20px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(197, 48, 48, 0.08);
+  border: none;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  max-width: 1600px;
+  transition: margin 0.4s ease;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.menu-btn {
+  display: none; /* Hidden on desktop */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: 0.2s;
+}
+
+.menu-btn:hover {
+  background: #fff;
+}
+
+.header-title h1 {
+  font-size: 36px;
+  color: var(--text-primary);
+}
+
+.header-title p {
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* CARD & FORM */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--glass-shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.8);
+  font-size: 15px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'Manrope', sans-serif;
+}
+
+input:focus, select:focus, textarea:focus {
+  background: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(98, 159, 173, 0.1);
+}
+
+/* Custom File Upload */
+.file-upload-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  border: 2px dashed rgba(12, 44, 85, 0.2);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.file-upload-wrapper:hover {
+  background: rgba(255,255,255,0.7);
+  border-color: var(--accent-color);
+}
+
+.file-upload-wrapper input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-content {
+  text-align: center;
+  pointer-events: none;
+}
+
+.file-content svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.file-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.submit-btn:hover {
+  background: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(98, 159, 173, 0.3);
+}
+
+.msg {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+  min-height: 20px;
+  font-weight: 500;
+}
+/* ===== REQUEST CARDS ===== */
+.request-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: var(--glass-shadow);
+  transition: 0.3s;
+}
+
+.request-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Title */
+.request-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* Status */
+.status {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+/* Quotations box */
+.quotation-box {
+  background: rgba(255,255,255,0.6);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Select button */
+.select-btn {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.select-btn:hover {
+  background: var(--accent-color);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+  
+  .header-title h1 {
+    font-size: 26px;
+  }
+}
+
+/* ANIMATION */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: slideUp 0.6s ease-out;
+}
+
+/* ===== PAGE FADE ===== */
+body {
+  animation: pageFade 0.6s ease forwards;
+}
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FORM FIELD STAGGER ===== */
+.form-group {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fieldFade 0.5s ease forwards;
+}
+.form-group:nth-child(1){ animation-delay: 0.2s; }
+.form-group:nth-child(2){ animation-delay: 0.3s; }
+.form-group:nth-child(3){ animation-delay: 0.4s; }
+.form-group:nth-child(4){ animation-delay: 0.5s; }
+.form-group:nth-child(5){ animation-delay: 0.6s; }
+.form-group:nth-child(6){ animation-delay: 0.7s; }
+
+@keyframes fieldFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== INPUT FOCUS PULSE ===== */
+input:focus, select:focus, textarea:focus {
+  animation: focusPulse 0.3s ease;
+}
+@keyframes focusPulse {
+  from { box-shadow: 0 0 0 0 rgba(98,159,173,0); }
+  to { box-shadow: 0 0 0 4px rgba(98,159,173,0.15); }
+}
+
+/* ===== FILE UPLOAD HOVER GLOW ===== */
+.file-upload-wrapper:hover {
+  animation: glow 0.4s ease;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 0 rgba(98,159,173,0); }
+  to { box-shadow: 0 0 18px rgba(98,159,173,0.25); }
+}
+
+/* ===== BUTTON RIPPLE ===== */
+.submit-btn { position: relative; overflow: hidden; }
+
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+@keyframes ripple {
+  to { transform: scale(15); opacity: 0; }
+}
+
+/* ===== SUCCESS MESSAGE FADE ===== */
+.msg {
+  transition: opacity 0.3s ease;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <!-- Logo Icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+    </svg>
+    <span>Customer Panel</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="customer-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      Dashboard
+    </a>
+    <a href="customer-request.html" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4h2v4zm3-4h-2V7h2v6zm-6 0H7V7h2v6z"/></svg>
+      Design Request
+    </a>
+    <a href="find-designers.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Find Designers
+    </a>
+    <a href="customer-payments.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      Payments
+    </a>
+    <a href="customer-messages.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      Messages
+    </a>
+    <a href="customer-notifications.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      Notifications
+    </a>
+    <a href="customer-reviews.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      Reviews
+    </a>
+    <a href="customer-profile.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- ========== MAIN ========== -->
+<div class="main-content">
+
+  <div class="header">
+    <button class="menu-btn" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+    <div class="header-title">
+      <h1>Submit Design Request</h1>
+      <p>Fill in the details below to get started with your dream interior.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <form id="requestForm">
+      <div class="form-grid">
+        
+        <div class="form-group full-width">
+          <label for="title">Project Title</label>
+          <input type="text" id="title" placeholder="e.g., 3BHK Apartment Renovation">
+        </div>
+
+        <div class="form-group">
+          <label for="roomType">Room Type</label>
+          <select id="roomType">
+            <option value="" disabled selected>Select Room</option>
+            <option>Living Room</option>
+            <option>Bedroom</option>
+            <option>Kitchen</option>
+            <option>Dining Room</option>
+            <option>Office / Study</option>
+            <option>Bathroom</option>
+            <option>Entire Home</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="style">Preferred Style</label>
+          <select id="style">
+            <option value="" disabled selected>Select Style</option>
+            <option>Modern Minimalist</option>
+            <option>Scandinavian</option>
+            <option>Industrial</option>
+            <option>Bohemian</option>
+            <option>Contemporary</option>
+            <option>Traditional</option>
+            <option>Luxury</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="budget">Estimated Budget (₹)</label>
+          <input type="number" id="budget" placeholder="e.g., 500000">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description">Project Description</label>
+          <textarea id="description" rows="5"
+            placeholder="Tell us about your requirements, preferred colors, furniture needs, lighting, etc."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Reference Image (Optional)</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="fileInput" name="referenceImages" accept="image/*" multiple>
+            <div class="file-content">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p>Click or Drag to Upload Image</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button type="button" class="submit-btn" onclick="submitRequest()">
+        Submit Request
+      </button>
+      <p id="msg" class="msg"></p>
+    </form>
+  </div>
+<hr style="margin:50px 0;">
+
+<h2 style="margin-bottom:20px;">My Requests & Quotations</h2>
+
+<div id="requestsContainer"></div>
+</div>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+
+function toggleSidebar(){
+  sidebar.classList.toggle("active");
+}
+
+
+async function submitRequest(){
+
+  const token = localStorage.getItem("token");
+
+  if(!token){
+    alert("Please login first.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  const title = document.getElementById("title").value;
+  const room = document.getElementById("roomType").value;
+  const style = document.getElementById("style").value;
+  const budget = document.getElementById("budget").value;
+  const desc = document.getElementById("description").value;
+  const msg = document.getElementById("msg");
+  const btn = document.querySelector(".submit-btn");
+
+  if(!title || !room || !style || !budget || !desc){
+    msg.style.color="#c53030";
+    msg.textContent="Please fill in all required fields.";
+    return;
+  }
+
+  // UI Loading state
+  btn.disabled = true;
+  btn.innerHTML = "Submitting...";
+  btn.style.opacity = "0.7";
+  msg.style.color="var(--text-secondary)";
+  msg.textContent="Sending request to our design team...";
+
+  try {
+
+    const formData = new FormData();
+
+formData.append("roomType", room);
+formData.append("budget", budget);
+formData.append("description", desc);
+formData.append("stylePreference", style);
+
+const files = document.getElementById("fileInput").files;
+
+for (let i = 0; i < files.length; i++) {
+  formData.append("referenceImages", files[i]);
+}
+
+const res = await fetch("http://localhost:5000/api/customer/requests", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + token
+  },
+  body: formData
+});
+
+    const data = await res.json();
+
+    if(!res.ok){
+      msg.style.color="#c53030";
+      msg.textContent=data.message || "Submission failed.";
+      btn.disabled = false;
+      btn.innerHTML = "Submit Request";
+      btn.style.opacity = "1";
+      return;
+    }
+
+    // SUCCESS
+    msg.style.color="#059669";
+    msg.textContent="Request submitted successfully! ✔";
+
+    document.getElementById("requestForm").reset();
+
+  } catch(error){
+    msg.style.color="#c53030";
+    msg.textContent="Server error. Please try again.";
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = "Submit Request";
+  btn.style.opacity = "1";
+}
+async function loadMyRequests(){
+
+  const token = localStorage.getItem("token");
+  if(!token) return;
+
+  const res = await fetch(
+    "http://localhost:5000/api/customer/requests",
+    {
+      headers:{
+        Authorization: "Bearer " + token
+      }
+    }
+  );
+
+  const data = await res.json();
+
+  const container = document.getElementById("requestsContainer");
+  container.innerHTML = "";
+
+  if(data.length === 0){
+    container.innerHTML = "<p>No requests yet.</p>";
+    return;
+  }
+
+  data.forEach(req => {
+
+    let quotationsHTML = "";
+
+    if(req.quotations.length === 0){
+      quotationsHTML = "<p>No quotations yet.</p>";
+    } else {
+      req.quotations
+  .filter(q => !req.assignedDesigner || q.designer._id === req.assignedDesigner._id)
+  .forEach(q => {
+
+        quotationsHTML += `
+          <div class="quotation-box">
+            <b>Designer:</b> ${q.designer.name}<br>
+            <b>Email:</b> ${q.designer.email}<br>
+            <b>Amount:</b> ₹${q.amount}<br>
+            <b>Timeline:</b> ${q.days} days<br>
+            <b>Scope:</b> ${q.scope}<br><br>
+
+            ${req.assignedDesigner
+  ? "<b style='color:green;'>✔ Designer Selected</b>"
+  : `<button class="select-btn" onclick="assignDesigner('${req._id}','${q.designer._id}')">
+       Select This Designer
+     </button>`
+}
+          </div>
+        `;
+      });
+    }
+
+    container.innerHTML += `
+  <div class="request-card">
+        <h3>${req.roomType}</h3>
+        <p><b>Status:</b> ${req.status}</p>
+        <p><b>Budget:</b> ₹${req.budget}</p>
+        <p>${req.description}</p>
+        <h4>Quotations:</h4>
+        ${quotationsHTML}
+      </div>
+    `;
+  });
+}
+async function assignDesigner(requestId, designerId){
+
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(
+    `http://localhost:5000/api/customer/requests/${requestId}/assign`,
+    {
+      method: "PATCH",
+      headers:{
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ designerId })
+    }
+  );
+
+  const data = await res.json();
+
+  if(res.ok){
+    alert("Designer selected successfully!");
+    loadMyRequests();
+  } else {
+    alert(data.message);
+  }
+}
+loadMyRequests();
+function logout(){
+  localStorage.removeItem("token");
+  alert("Logged out successfully");
+  window.location.href="login.html";
+}
+
+// Visual feedback for file upload
+document.getElementById('fileInput').addEventListener('change', function(e) {
+  const fileName = e.target.files[0] ? e.target.files[0].name : "Click or Drag to Upload Image";
+  document.querySelector('.file-content p').textContent = fileName;
+});
+document.querySelector(".submit-btn").addEventListener("click", function(e){
+  let ripple = document.createElement("span");
+  ripple.classList.add("ripple");
+  this.appendChild(ripple);
+
+  let rect = this.getBoundingClientRect();
+  ripple.style.left = e.clientX - rect.left + "px";
+  ripple.style.top = e.clientY - rect.top + "px";
+
+  setTimeout(()=> ripple.remove(), 600);
+});
+
+</script>
+
+</body>
+</html>

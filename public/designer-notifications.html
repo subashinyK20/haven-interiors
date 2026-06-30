@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notifications | Haven Interiors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Original Palette Preserved */
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(12, 44, 85, 0.08);
+  
+  /* Spacing & Radius */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --sidebar-width: 260px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+  /* Subtle texture overlay */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(98, 159, 173, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(12, 44, 85, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* TYPOGRAPHY UTILS */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand {
+  font-size: 26px;
+  color: var(--text-primary);
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--accent-color);
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.7;
+}
+
+.nav-item:hover {
+  background: rgba(98, 159, 173, 0.15);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(12, 44, 85, 0.2);
+}
+
+.nav-item.active svg {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 20px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(197, 48, 48, 0.08);
+  border: none;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  max-width: 1600px;
+  transition: margin 0.4s ease;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.menu-btn {
+  display: none; /* Hidden on desktop */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: 0.2s;
+}
+
+.menu-btn:hover {
+  background: #fff;
+}
+
+.header-title h1 {
+  font-size: 36px;
+  color: var(--text-primary);
+}
+
+.mark-all-btn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.6);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mark-all-btn:hover {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: rgba(0,0,0,0.05);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(98, 159, 173, 0.15);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(12, 44, 85, 0.15);
+}
+
+/* NOTIFICATION LIST CARD */
+.notification-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--glass-shadow);
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NOTIFICATION ITEMS */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Custom Scrollbar */
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+.list::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: default;
+  position: relative;
+}
+
+.item:hover {
+  background: #fff;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.item.read {
+  opacity: 0.6;
+  background: rgba(255,255,255,0.3);
+}
+
+/* DOT INDICATOR */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background-color: #ccc;
+  transition: all 0.3s ease;
+}
+
+.item[data-read="false"] .dot {
+  background-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(98, 159, 173, 0.15);
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+}
+
+.content h4 {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+small {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* DISMISS BUTTON */
+.dismiss-btn {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.dismiss-btn:hover {
+  background: rgba(98, 159, 173, 0.1);
+  color: var(--text-primary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .header {
+    gap: 15px;
+  }
+
+  .header-title h1 {
+    font-size: 26px;
+  }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.item {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* ================= EXTRA ANIMATIONS ================= */
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse for unread dot */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(98,159,173,0.6);
+  }
+  70% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 10px rgba(98,159,173,0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Dismiss animation */
+@keyframes dismissItem {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Apply slide animation */
+.item {
+  animation: slideInRight 0.5s ease forwards;
+}
+
+/* Stagger effect */
+.item:nth-child(1) { animation-delay: 0.05s; }
+.item:nth-child(2) { animation-delay: 0.1s; }
+.item:nth-child(3) { animation-delay: 0.15s; }
+.item:nth-child(4) { animation-delay: 0.2s; }
+
+/* Unread pulse indicator */
+.item[data-read="false"] .dot {
+  animation: pulse 1.8s infinite;
+}
+
+/* Smooth filtering */
+.item {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <!-- Logo Icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+    </svg>
+    <span>Designer Panel</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="designer-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      Dashboard
+    </a>
+    <a href="designer-requests.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+      Assigned Requests
+    </a>
+    <!-- <a href="designer-projects.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4h2v4zm3-4h-2V7h2v6zm-6 0H7V7h2v6z"/></svg>
+      Project Workflow
+    </a> -->
+    <a href="designer-payments.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      Payments & Earnings
+    </a>
+    <a href="designer-messages.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      Messages
+    </a>
+    <a href="designer-notifications.html" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      Notifications
+    </a>
+    <a href="designer-portfolio.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+      Portfolio
+    </a>
+    <a href="designer-profile.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- ========== MAIN ========== -->
+<div class="main-content">
+
+  <div class="header">
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+      <div class="header-title">
+        <h1>Notifications</h1>
+      </div>
+    </div>
+    <button class="mark-all-btn" onclick="markAll()">Mark all as read</button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filter('all', this)">All</button>
+    <button class="filter-btn" onclick="filter('unread', this)">Unread</button>
+    <button class="filter-btn" onclick="filter('project', this)">Project</button>
+    <button class="filter-btn" onclick="filter('payment', this)">Payment</button>
+    <button class="filter-btn" onclick="filter('system', this)">System</button>
+  </div>
+
+  <!-- LIST -->
+ <div class="list" id="list">
+  <!-- Notifications will load dynamically -->
+</div>
+
+</div>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+const sidebar = document.getElementById("sidebar");
+
+function toggleSidebar(){
+  sidebar.classList.toggle("active");
+}
+
+async function markRead(btn, id){
+  const item = btn.parentElement;
+
+  try {
+    const res = await fetch(`http://localhost:5000/api/notifications/${id}/read`, {
+      method: "PATCH",
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    if(res.ok){
+      item.dataset.read = "true";
+      item.classList.add("read");
+
+      const dot = item.querySelector(".dot");
+      if(dot){
+        dot.style.backgroundColor = "#ccc";
+        dot.style.boxShadow = "none";
+        dot.style.animation = "none";
+      }
+
+      btn.remove();
+    }
+
+  } catch(err){
+    console.error(err);
+  }
+}
+
+
+async function markAll() {
+  try {
+    const res = await fetch("http://localhost:5000/api/notifications/mark-all-read", {
+      method: "PATCH",
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    if(res.ok){
+      document.querySelectorAll(".item").forEach(item => {
+        item.dataset.read = "true";
+        item.classList.add("read");
+
+        const dot = item.querySelector(".dot");
+        if(dot){
+          dot.style.backgroundColor = "#ccc";
+          dot.style.boxShadow = "none";
+          dot.style.animation = "none";
+        }
+
+        const btn = item.querySelector(".dismiss-btn");
+        if(btn) btn.remove();
+      });
+    }
+
+  } catch(err){
+    console.error(err);
+  }
+}
+
+function filter(type, btn){
+  // Update active button state
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  // Filter logic
+  document.querySelectorAll(".item").forEach(item => {
+    const read = item.dataset.read === "true";
+    const t = item.dataset.type;
+
+    item.style.display = "flex";
+
+    if (type === "unread" && read) {
+      item.style.display = "none";
+    }
+    if (type !== "all" && type !== "unread" && t !== type) {
+      item.style.display = "none";
+    }
+  });
+}
+// ---------------- REAL-TIME + LOAD FROM BACKEND ----------------
+
+const list = document.getElementById("list");
+const token = localStorage.getItem("token");
+const user = JSON.parse(localStorage.getItem("user"));
+
+// Load existing notifications
+async function loadNotifications() {
+  try {
+    const res = await fetch("http://localhost:5000/api/notifications", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+    list.innerHTML = "";
+
+    data.forEach(notification => {
+      addToUI(notification);
+    });
+
+  } catch (err) {
+    console.error("Error loading notifications:", err);
+  }
+}
+
+// Add notification to UI
+function addToUI(notification) {
+  const item = document.createElement("div");
+item.dataset.id = notification._id;
+  item.className = "item";
+  item.dataset.read = notification.isRead ? "true" : "false";
+  item.dataset.type = notification.type;
+
+  if (notification.isRead) {
+    item.classList.add("read");
+  }
+
+  item.innerHTML = `
+  <div class="dot"></div>
+
+  <div class="content">
+    <h4>${notification.title}</h4>
+    <p>${notification.message}</p>
+    <small>${new Date(notification.createdAt).toLocaleString()} · ${notification.type}</small>
+  </div>
+
+  ${
+    !notification.isRead
+      ? `<button class="dismiss-btn" onclick="markRead(this, '${notification._id}')">
+           Mark as read
+         </button>`
+      : ""
+  }
+`;
+
+  list.prepend(item);
+}
+
+// Socket connection
+const socket = io("http://localhost:5000");
+
+if (user && user._id) {
+  socket.emit("join", user._id);
+}
+
+socket.on("newNotification", (notification) => {
+  addToUI(notification);
+});
+
+// Load when page opens
+if (token) {
+  loadNotifications();
+}
+
+function logout(){
+  localStorage.removeItem("designerLogged");
+  alert("Logged Out Successfully");
+  window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

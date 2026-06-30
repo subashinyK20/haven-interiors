@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | Haven Interiors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Original Palette Preserved */
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --accent-hover: #4f8a96;
+  --danger: #c53030;
+  
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(12, 44, 85, 0.08);
+  
+  /* Spacing & Radius */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --sidebar-width: 260px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+  /* Subtle texture overlay */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(98, 159, 173, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(12, 44, 85, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* TYPOGRAPHY UTILS */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand {
+  font-size: 26px;
+  color: var(--text-primary);
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--accent-color);
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.7;
+}
+
+.nav-item:hover {
+  background: rgba(98, 159, 173, 0.15);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(12, 44, 85, 0.2);
+}
+
+.nav-item.active svg {
+  opacity: 1;
+}
+
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 20px;
+}
+
+.logout-btn {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: rgba(197, 48, 48, 0.08);
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  max-width: 1600px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.header-title h1 {
+  font-size: 36px;
+  color: var(--text-primary);
+}
+
+.header-title p {
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* STATS GRID (Bento Style) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(12, 44, 85, 0.12);
+}
+
+.stat-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  background: rgba(98, 159, 173, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+}
+
+.stat-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.stat-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.stat-value {
+  font-size: 42px;
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-trend {
+  font-size: 13px;
+  color: #2da54e;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* DASHBOARD SECTIONS */
+.dashboard-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr; /* Adjusted slightly for Notifications */
+  gap: 24px;
+}
+
+.section-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.section-header h3 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.view-all {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.view-all:hover {
+  color: var(--text-primary);
+}
+
+/* LIST ITEMS (Activity) */
+.activity-list {
+  list-style: none;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(41, 99, 116, 0.1);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.activity-content h4 {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.activity-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.activity-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: #8a9aa9;
+  white-space: nowrap;
+}
+
+/* --- NEW INTEGRATED NOTIFICATION CENTER STYLES --- */
+.notif-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: rgba(0,0,0,0.05);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(98, 159, 173, 0.1);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--text-primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(12, 44, 85, 0.2);
+}
+
+/* Scrollable list container */
+.notif-scroll-box {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 400px;
+  padding-right: 5px;
+}
+
+/* Custom Scrollbar */
+.notif-scroll-box::-webkit-scrollbar {
+  width: 6px;
+}
+.notif-scroll-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+.notif-scroll-box::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+.notif-list-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+  transition: background 0.2s;
+  cursor: default;
+}
+
+.notif-list-item:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.notif-list-item.read {
+  opacity: 0.6;
+}
+
+.notif-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ccc;
+  margin-top: 6px;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.notif-list-item[data-read="false"] .notif-dot {
+  background-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(98, 159, 173, 0.15);
+}
+
+.notif-info {
+  flex: 1;
+}
+
+.notif-info p {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.notif-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.notif-tag {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.mark-btn {
+  font-size: 11px;
+  color: var(--accent-color);
+  cursor: pointer;
+  text-decoration: underline;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.mark-btn:hover {
+  color: var(--text-primary);
+}
+
+/* MOBILE RESPONSIVE */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  margin: 5px 0;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .hamburger {
+    display: block;
+    margin-right: 15px;
+  }
+
+  .header {
+    gap: 15px;
+  }
+
+  .header-title h1 {
+    font-size: 28px;
+  }
+}
+
+/* --- MODAL --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 44, 85, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-card {
+  transform: translateY(0);
+}
+
+.modal-card h3 {
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.modal-card p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn-cancel {
+  background: #f1f1f1;
+  color: var(--text-secondary);
+}
+
+.btn-cancel:hover {
+  background: #e1e1e1;
+}
+
+.btn-confirm {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  background: #a02020;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+/* Page Fade In */
+body {
+  animation: pageFade 0.8s ease-out;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar Slide */
+.sidebar {
+  animation: sidebarSlide 0.6s ease forwards;
+}
+
+@keyframes sidebarSlide {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Stat Cards Pop-in */
+.stat-card {
+  animation: popIn 0.6s ease both;
+}
+
+.stat-card:nth-child(1){ animation-delay: 0.1s; }
+.stat-card:nth-child(2){ animation-delay: 0.2s; }
+.stat-card:nth-child(3){ animation-delay: 0.3s; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Section Cards Slide Up */
+.section-card {
+  animation: slideUp 0.7s ease both;
+}
+
+.section-card:nth-child(1){ animation-delay: 0.4s; }
+.section-card:nth-child(2){ animation-delay: 0.6s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* List Item Stagger */
+.activity-item {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: listReveal 0.5s ease forwards;
+}
+
+.activity-item:nth-child(1){ animation-delay: 0.8s; }
+.activity-item:nth-child(2){ animation-delay: 1s; }
+.activity-item:nth-child(3){ animation-delay: 1.2s; }
+
+@keyframes listReveal {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Button Click Effect */
+.btn:active,
+.view-all:active,
+.logout-btn:active {
+  transform: scale(0.96);
+  transition: transform 0.1s;
+}
+
+/* Hover Lift Effect */
+.stat-card:hover,
+.section-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  transition: 0.3s ease;
+}
+
+/* Icon Bounce on Hover */
+.nav-item:hover svg {
+  animation: iconBounce 0.4s ease;
+}
+
+@keyframes iconBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Modal Smooth Appearance */
+.modal-card {
+  animation: modalPop 0.4s ease;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Alert Pulse for Critical */
+.alert-item.critical {
+  animation: pulseAlert 2s infinite;
+}
+
+@keyframes pulseAlert {
+  0% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(197, 48, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <!-- Logo Icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+    </svg>
+    <span>Admin Panel</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="admin-dashboard.html" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      Dashboard
+    </a>
+    <a href="admin-users.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Users Management
+    </a>
+    <a href="admin-designer-requests.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      Designer Applications
+    </a>
+    <a href="admin-projects.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+      Project Tracking
+    </a>
+    <a href="admin-payments.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      Payments
+    </a>
+    <a href="admin-reviews.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+      Reviews
+    </a>
+    <a href="admin-reports.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+      Reports
+    </a>
+  </nav>
+
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="confirmLogout()">
+      <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-content">
+  
+  <header class="header">
+    <div style="display: flex; align-items: center;">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-title">
+        <h1>Dashboard</h1>
+        <p>Welcome back, Admin</p>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value" id="totalUsers">0</div>
+      <div class="stat-trend">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5z"/></svg>
+        <span>12% this month</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      </div>
+      <div class="stat-label">Active Designers</div>
+      <div class="stat-value" id="activeDesigners">0</div>
+      <div class="stat-trend">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5z"/></svg>
+        <span>3 new this week</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      </div>
+      <div class="stat-label">Pending Payments</div>
+      <div class="stat-value" id="totalRevenue">0</div>
+      <div class="stat-trend" style="color: #d66;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        <span>Action Required</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-row">
+    <!-- Recent Requests -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>Recent Project Requests</h3>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      
+      <ul class="activity-list" id="recentProjects"></ul>
+    </div>
+
+    <!-- INTEGRATED NOTIFICATION CENTER -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>Notifications</h3>
+        <span class="view-all" onclick="markAll()">Mark all read</span>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="notif-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="unread">Unread</button>
+        <button class="filter-btn" data-filter="user">User</button>
+        <button class="filter-btn" data-filter="payment">Payment</button>
+        <button class="filter-btn" data-filter="complaint">Complaint</button>
+      </div>
+
+      <!-- LIST -->
+     <div class="notif-scroll-box" id="notifList">
+  <!-- Dynamic admin notifications -->
+</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-card">
+    <h3>Logging Out?</h3>
+    <p>You will be redirected to the login screen. Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-confirm" onclick="logout()">Yes, Logout</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+// Mobile Sidebar Toggle
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('active');
+}
+
+// Modal Logic
+function confirmLogout() {
+  const modal = document.getElementById('logoutModal');
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  const modal = document.getElementById('logoutModal');
+  modal.classList.remove('show');
+}
+
+// Logout Logic
+function logout(){
+    closeModal();
+    // Simulating a delay for UX
+    setTimeout(() => {
+        localStorage.removeItem("adminLogged");
+        // In a real app, this redirects. For showcase, we log to console.
+        console.log("Logged out successfully");
+        alert("Logged Out Successfully"); 
+        window.location.href = "login.html";
+    }, 300);
+}
+
+// Close modal when clicking outside
+document.getElementById('logoutModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+const counters = document.querySelectorAll('.stat-value');
+
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = parseInt(counter.innerText.replace(/\D/g,'')) || 0;
+    let count = 0;
+    const step = target / 40;
+
+    const interval = setInterval(() => {
+      count += step;
+      if(count >= target){
+        counter.innerText = counter.innerText.includes('₹')
+          ? "₹" + target.toLocaleString()
+          : Math.floor(target);
+        clearInterval(interval);
+      } else {
+        counter.innerText = counter.innerText.includes('₹')
+          ? "₹" + Math.floor(count).toLocaleString()
+          : Math.floor(count);
+      }
+    }, 20);
+  };
+  updateCount();
+});
+
+// --- NOTIFICATION CENTER LOGIC (INTEGRATED) ---
+
+const filters = document.querySelectorAll(".filter-btn");
+
+
+filters.forEach(btn => {
+  btn.onclick = () => {
+    filters.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const type = btn.dataset.filter;
+
+    const items = document.querySelectorAll(".notif-list-item");
+
+    items.forEach(item => {
+      const read = item.dataset.read === "true";
+      item.style.display = "flex";
+
+      if (type === "unread" && read) {
+        item.style.display = "none";
+      }
+
+      if (
+        type !== "all" &&
+        type !== "unread" &&
+        item.dataset.type !== type
+      ) {
+        item.style.display = "none";
+      }
+    });
+  };
+});
+
+async function markRead(btn){
+
+  const item = btn.closest(".notif-list-item");
+
+  if(item.dataset.read === "true") return;
+
+  const id = item.dataset.id;
+  const token = localStorage.getItem("token");
+
+  try {
+    const res = await fetch(`/api/admin/notifications/${id}/read`, {
+      method: "PATCH",
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    if(res.ok){
+      item.dataset.read = "true";
+      item.classList.add("read");
+      btn.remove();
+    } else {
+      console.error("Failed to mark read");
+    }
+
+  } catch(err){
+    console.error(err);
+  }
+}
+
+async function markAll(){
+
+  const token = localStorage.getItem("token");
+
+  try {
+    await fetch("/api/admin/notifications/mark-all-read", {
+      method: "PATCH",
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    document.querySelectorAll(".notif-list-item").forEach(item => {
+      item.dataset.read = "true";
+      item.classList.add("read");
+
+      const btn = item.querySelector(".mark-btn");
+      if(btn) btn.remove();
+    });
+
+  } catch(err){
+    console.error(err);
+  }
+}
+
+// ================= REAL-TIME ADMIN NOTIFICATIONS =================
+
+const notifList = document.getElementById("notifList");
+const token = localStorage.getItem("token");
+const user = JSON.parse(localStorage.getItem("user"));
+
+// Load notifications from backend
+async function loadNotifications() {
+  try {
+    const res = await fetch("/api/admin/notifications", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+    notifList.innerHTML = "";
+
+    data.forEach(notification => {
+      addNotificationToUI(notification);
+    });
+
+  } catch (err) {
+    console.error("Admin notification load error:", err);
+  }
+}
+
+// Add to UI
+function addNotificationToUI(notification) {
+
+  const div = document.createElement("div");
+  div.className = "notif-list-item";
+  div.dataset.id = notification._id;
+  div.dataset.read = notification.isRead ? "true" : "false";
+  div.dataset.type = notification.type.toLowerCase();
+
+  if (notification.isRead) {
+    div.classList.add("read");
+  }
+
+ div.innerHTML = `
+  <div class="notif-dot"></div>
+  <div class="notif-info">
+    <p><b>${notification.title}</b></p>
+    <div class="notif-meta">
+      <span>${notification.message}</span>
+      <span class="notif-tag">${notification.type}</span>
+    </div>
+    <p style="font-size:11px; color:#888; margin-top:4px;">
+      ${new Date(notification.createdAt).toLocaleString()}
+    </p>
+    ${
+      !notification.isRead
+        ? `<button class="mark-btn" onclick="markRead(this)">Mark as read</button>`
+        : ""
+    }
+  </div>
+`;
+
+  notifList.prepend(div);
+}
+
+// Socket connection
+const socket = io("http://localhost:5000");
+
+if (user && user._id) {
+  socket.emit("join", user._id);
+}
+
+socket.on("newNotification", (notification) => {
+  addNotificationToUI(notification);
+});
+
+// Load on open
+if (token) {
+  loadNotifications();
+}
+
+</script>
+<script>
+async function loadDashboard(){
+  const res = await fetch("/api/admin/dashboard",{
+    headers:{
+      "Authorization":"Bearer "+localStorage.getItem("token")
+    }
+  });
+
+  const data = await res.json();
+
+  document.getElementById("totalUsers").innerText = data.totalUsers;
+ document.getElementById("activeDesigners").innerText = data.totalProjects;
+  document.getElementById("totalRevenue").innerText = data.totalRevenue;
+}
+
+loadDashboard();
+
+async function loadRecentProjects(){
+  const res = await fetch("/api/admin/recent-projects",{
+    headers:{
+      "Authorization":"Bearer "+localStorage.getItem("token")
+    }
+  });
+
+  const data = await res.json();
+  const list = document.getElementById("recentProjects");
+  list.innerHTML = "";
+
+  data.forEach(p=>{
+    list.innerHTML += `
+      <li class="activity-item">
+        <div class="activity-icon">${p.customer?.name?.charAt(0) || "U"}</div>
+        <div class="activity-content">
+          <h4>${p.customer?.name || "Unknown"}</h4>
+          <p>${p.projectType || "Project"} request submitted.</p>
+        </div>
+        <span class="activity-time">
+          ${new Date(p.createdAt).toLocaleDateString()}
+        </span>
+      </li>
+    `;
+  });
+}
+
+loadRecentProjects();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Select Role | Haven Interiors</title>
+
+<!-- Haven Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-color: #ebebd5;
+  --text-primary: #0C2C55;
+  --text-secondary: #296374;
+  --accent-color: #629FAD;
+  --accent-hover: #296374;
+  --border-color: #d6d6bf;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg-color);
+  padding:80px 20px;
+}
+
+/* MAIN CARD */
+.role-card{
+  max-width:950px;
+  margin:auto;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  border-radius:26px;
+  padding:60px 50px;
+  border:1px solid rgba(255,255,255,0.5);
+  box-shadow:0 35px 90px rgba(0,0,0,0.08);
+  text-align:center;
+  animation:fadeUp 1s ease forwards;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+
+.role-card img{
+  width:110px;
+  margin-bottom:18px;
+}
+
+h1{
+  font-family:var(--font-heading);
+  font-size:2.6rem;
+  color:var(--text-primary);
+  margin-bottom:8px;
+}
+
+.sub{
+  color:var(--text-secondary);
+  font-size:0.9rem;
+  margin-bottom:45px;
+  letter-spacing:1px;
+}
+
+/* ROLE OPTIONS */
+.role-options{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.role-box{
+  width:280px;
+  padding:35px 30px;
+  border-radius:18px;
+  background:linear-gradient(135deg, var(--text-primary), var(--accent-color));
+  color:#fff; /* makes text readable */
+  box-shadow:0 20px 50px rgba(12,44,85,0.25);
+  cursor:pointer;
+  transition:all 0.35s ease;
+  transform:translateY(0);
+}
+
+.role-box h2 , .role-box p{
+  color:#ffffff;
+}
+
+
+.role-box:hover{
+  transform:translateY(-10px) scale(1.04);
+  box-shadow:0 35px 80px rgba(41,99,116,0.35);
+  background:linear-gradient(135deg, var(--accent-color), var(--text-primary));
+}
+
+
+.role-box h2{
+  font-family:var(--font-heading);
+  font-size:1.5rem;
+  color:#ffffff;
+  margin-bottom:12px;
+}
+
+.role-box p{
+  font-size:0.9rem;
+  color:#ffffff;
+  line-height:1.5;
+  opacity:0.9;
+}
+
+
+/* Responsive */
+@media(max-width:768px){
+  .role-card{padding:40px 25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="role-card">
+  <img src="images/logo2.png" alt="Haven Interiors Logo" />
+
+  <h1>Select Your Role</h1>
+  <p class="sub">Choose how you want to experience Haven Interiors</p>
+
+  <div class="role-options">
+    <div onclick="goToRegister('customer')" class="role-box">
+      <h2>Customer</h2>
+      <p>Request designs and track your interior projects with full transparency.</p>
+    </div>
+
+    <div onclick="goToRegister('designer')" class="role-box">
+      <h2>Designer</h2>
+      <p>Create design solutions, manage client requests, and grow your portfolio.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function goToRegister(role){
+  if(role === "customer"){
+    window.location.href = "customer-register.html";
+  } else if(role === "designer"){
+    window.location.href = "designer-register.html";
+  }
+}
+</script>
+
+</body>
+</html>

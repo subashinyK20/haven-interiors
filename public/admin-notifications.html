@@ -1,0 +1,299 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Notifications | Haven Interiors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#fae6e6;
+    color:#4a2c1a;
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(12px);
+    min-height:100vh;
+    padding:20px;
+    position:fixed;
+    box-shadow:0 6px 20px rgba(0,0,0,0.12);
+    transition:transform .3s;
+}
+
+.sidebar.hide{ transform:translateX(-100%); }
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a,
+.sidebar button{
+    display:block;
+    padding:10px 14px;
+    margin-bottom:8px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:14px;
+    color:#4a2c1a;
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-align:left;
+}
+
+.sidebar a:hover{
+    background:rgba(139,94,60,0.2);
+}
+
+.sidebar a.active{
+    background:rgba(139,94,60,0.15);
+    font-weight:600;
+}
+
+.sidebar button:hover{
+    background:rgba(255,0,0,0.12);
+    color:#b91c1c;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    margin-left:240px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* TOP BAR */
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.menu-btn{
+    display:none;
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+    background:rgba(255,255,255,0.6);
+    cursor:pointer;
+}
+
+/* FILTERS */
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.filter-btn{
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    border:none;
+    cursor:pointer;
+    background:rgba(255,255,255,0.6);
+    color:#5c4430;
+}
+
+.filter-btn.active{
+    background:#8b5e3c;
+    color:white;
+}
+
+/* NOTIFICATIONS */
+.notif-box{
+    flex:1;
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    overflow-y:auto;
+}
+
+.notif-item{
+    display:flex;
+    gap:12px;
+    padding:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.6);
+    margin-bottom:12px;
+}
+
+.notif-item.read{ opacity:0.7; }
+
+.dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#8b5e3c;
+    margin-top:6px;
+}
+
+.dot.read{ background:#c9b6a4; }
+
+.notif-item p{
+    font-size:13px;
+}
+
+.small{
+    font-size:11px;
+    color:#5c4430;
+    margin-top:4px;
+}
+
+.mark{
+    font-size:11px;
+    color:#8b5e3c;
+    cursor:pointer;
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .sidebar{ transform:translateX(-100%); }
+    .sidebar.show{ transform:translateX(0); }
+    .main{ margin-left:0; }
+    .menu-btn{ display:block; }
+}
+</style>
+</head>
+
+<body>
+
+<-- SIDEBAR -->
+<!-- <aside class="sidebar" id="sidebar">
+    <h2>Admin Panel</h2>
+
+    <a href="admin-dashboard.html" class="active">Dashboard</a>
+    <a href="admin-users.html">Users Management</a>
+    <a href="admin-designer-requests.html">Designer Applications</a>
+    <a href="admin-projects.html">Project & Work Tracking</a>
+    <a href="admin-payments.html">Payments Monitoring</a>
+    <a href="admin-notifications.html">Notifications</a>
+    <a href="admin-reviews.html">Reviews & Issues</a>
+    <a href="admin-reports.html">Reports & Analytics</a>
+
+    <button onclick="logout()">Logout</button>
+</aside>
+
+<-- MAIN -->
+<!-- <div class="main">
+
+    <div class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h1>Notifications</h1>
+        <button class="filter-btn" onclick="markAll()">Mark all as read</button>
+    </div> -->
+
+    <!-- FILTERS -->
+    <!-- <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="unread">Unread</button>
+        <button class="filter-btn" data-filter="user">User</button>
+        <button class="filter-btn" data-filter="payment">Payment</button>
+        <button class="filter-btn" data-filter="complaint">Complaint</button>
+        <button class="filter-btn" data-filter="system">System</button>
+    </div> -->
+
+    <!-- LIST -->
+    <!-- <div class="notif-box" id="notifList">
+
+        <div id="notifList"></div>
+
+    </div>
+</div>
+
+<script>
+const sidebar=document.getElementById("sidebar");
+document.getElementById("menuBtn").onclick=()=>sidebar.classList.toggle("show");
+
+const filters=document.querySelectorAll(".filter-btn");
+const items=document.querySelectorAll(".notif-item");
+
+filters.forEach(btn=>{
+    btn.onclick=()=>{
+        filters.forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        const type=btn.dataset.filter;
+
+        items.forEach(item=>{
+            const read=item.dataset.read==="true";
+            item.style.display="flex";
+            if(type==="unread" && read) item.style.display="none";
+            if(type!=="all" && type!=="unread" && item.dataset.type!==type)
+                item.style.display="none";
+        });
+    };
+});
+
+function markRead(el){
+    const item=el.closest(".notif-item");
+    item.dataset.read="true";
+    item.classList.add("read");
+    item.querySelector(".dot").classList.add("read");
+    el.remove();
+}
+
+function markAll(){
+    items.forEach(item=>{
+        item.dataset.read="true";
+        item.classList.add("read");
+        const dot=item.querySelector(".dot");
+        if(dot) dot.classList.add("read");
+        const btn=item.querySelector(".mark");
+        if(btn) btn.remove();
+    });
+}
+
+function logout(){
+    localStorage.removeItem("adminLogged");
+    alert("Logged Out Successfully");
+    window.location.href="login.html";
+}
+</script>
+<script>
+async function loadNotifications(){
+  const res = await fetch("/api/admin/notifications",{
+    headers:{
+      "Authorization":"Bearer "+localStorage.getItem("token")
+    }
+  });
+
+  const notifs = await res.json();
+  const list = document.getElementById("notifList");
+  list.innerHTML = "";
+
+  notifs.forEach(n=>{
+    list.innerHTML += `
+      <div class="notif-item">
+        <div class="dot"></div>
+        <div>
+          <p><b>${n.title}</b></p>
+          <p class="small">${n.message}</p>
+        </div>
+      </div>
+    `;
+  });
+}
+
+loadNotifications();
+</script>
+</body>
+</html>  --> 
