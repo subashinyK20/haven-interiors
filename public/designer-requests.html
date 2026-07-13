@@ -632,7 +632,7 @@ if(!token){
 async function loadAssignedRequests(){
 
   const res = await fetch(
-    "http://localhost:5000/api/designer/requests",
+    "/api/designer/requests",
     {
       headers: {
         Authorization: "Bearer " + token
@@ -690,7 +690,7 @@ ${
       <b>Reference Images:</b><br>
       ${req.referenceImages.map(img => `
         <img 
-          src="http://localhost:5000/uploads/${img}" 
+          src="/uploads/${img}" 
           style="width:120px;margin-top:8px;margin-right:8px;border-radius:8px;"
         />
       `).join("")}
@@ -752,7 +752,7 @@ async function sendQuotation(){
   }
 
   const res = await fetch(
-    `http://localhost:5000/api/designer/requests/${currentProjectId}/quotation`,
+    `/api/designer/requests/${currentProjectId}/quotation`,
     {
       method: "PATCH",
       headers: {

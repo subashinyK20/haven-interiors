@@ -1088,7 +1088,7 @@ function addNotificationToUI(notification) {
 }
 
 // Socket connection
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 if (user && user._id) {
   socket.emit("join", user._id);

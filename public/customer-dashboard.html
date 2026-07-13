@@ -679,7 +679,7 @@ async function loadCustomerRequests(){
   }
 
   const res = await fetch(
-    "http://localhost:5000/api/customer/requests",
+    "/api/customer/requests",
     {
       headers: {
         Authorization: "Bearer " + token
@@ -756,7 +756,7 @@ async function assignDesigner(requestId, designerId){
   const token = localStorage.getItem("token");
 
   const res = await fetch(
-    `http://localhost:5000/api/customer/requests/${requestId}/assign`,
+    `/api/customer/requests/${requestId}/assign`,
     {
       method: "PATCH",
       headers: {
@@ -783,7 +783,7 @@ async function loadDashboardStats() {
 
   const token = localStorage.getItem("token");
 
-  const res = await fetch("http://localhost:5000/api/customer/dashboard", {
+  const res = await fetch("/api/customer/dashboard", {
     headers: {
       Authorization: "Bearer " + token
     }
@@ -803,7 +803,7 @@ async function loadRecentUpdates(){
 
   const token = localStorage.getItem("token");
 
-  const res = await fetch("http://localhost:5000/api/customer/updates", {
+  const res = await fetch("/api/customer/updates", {
     headers: {
       Authorization: "Bearer " + token
     }

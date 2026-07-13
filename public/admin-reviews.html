@@ -504,7 +504,7 @@ document.addEventListener("click", function(e){
 
 async function loadReviews() {
 
-  const res = await fetch("http://localhost:5000/api/reviews/admin/all");
+  const res = await fetch("/api/reviews/admin/all");
   const reviews = await res.json();
 
   const container = document.getElementById("reviewsContainer");

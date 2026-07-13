@@ -587,7 +587,7 @@ let receiverId = null;
 async function loadAssignedCustomers() {
   try {
     const res = await fetch(
-      "http://localhost:5000/api/designer/requests",
+      "/api/designer/requests",
       {
         headers: { Authorization: "Bearer " + token }
       }
@@ -616,10 +616,10 @@ if (img) {
     avatar.src = img;
 
   } else if (img.startsWith("uploads")) {
-    avatar.src = "http://localhost:5000/" + img;
+    avatar.src = "/" + img;
 
   } else {
-    avatar.src = "http://localhost:5000/uploads/" + img;
+    avatar.src = "/uploads/" + img;
   }
 
 } else {
@@ -634,7 +634,7 @@ if (img) {
     console.error("Error loading assigned customers:", err);
   }
 }
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 const user = parseJwt(token);
 socket.emit("join", user.id);
@@ -649,7 +649,7 @@ async function loadMessages() {
   }
   try {
     const res = await fetch(
-      `http://localhost:5000/api/messages/${receiverId}`,
+      `/api/messages/${receiverId}`,
       {
         headers: {
           "Authorization": "Bearer " + token
@@ -701,7 +701,7 @@ async function sendMessage() {
   if (!text) return;
 
   try {
-    const res = await fetch("http://localhost:5000/api/messages", {
+    const res = await fetch("/api/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

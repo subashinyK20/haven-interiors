@@ -742,7 +742,7 @@ async function submitReview() {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/reviews", {
+    const response = await fetch("/api/reviews", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -770,7 +770,7 @@ async function submitReview() {
 async function loadReviews(){
   const token = localStorage.getItem("token");
 
-  const response = await fetch("http://localhost:5000/api/reviews/customer", {
+  const response = await fetch("/api/reviews/customer", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -805,7 +805,7 @@ loadCompletedProjects();
 async function loadCompletedProjects() {
   const token = localStorage.getItem("token");
 
-  const response = await fetch("http://localhost:5000/api/customer/requests", {
+  const response = await fetch("/api/customer/requests", {
     headers: {
       Authorization: `Bearer ${token}`
     }

@@ -839,7 +839,7 @@ function toggleSidebar(){
 }
 
 async function loadDesigners() {
-  const res = await fetch("http://localhost:5000/api/designer/all-with-portfolio");
+  const res = await fetch("/api/designer/all-with-portfolio");
   const designers = await res.json();
 
   const container = document.getElementById("designersGrid");
@@ -848,7 +848,7 @@ async function loadDesigners() {
   designers.forEach(d => {
 
     const images = d.portfolio.map(p =>
-      `<img src="http://localhost:5000/uploads/${p.image}">`
+      `<img src="/uploads/${p.image}">`
     ).join("");
 
     const card = `
@@ -860,7 +860,7 @@ async function loadDesigners() {
 
         <div class="card-content">
           <div class="designer-header">
-            <img src="http://localhost:5000/uploads/${d.profileImage}" class="designer-avatar">
+            <img src="/uploads/${d.profileImage}" class="designer-avatar">
 
             <div class="designer-info">
               <h3>${d.name}</h3>
@@ -897,7 +897,7 @@ loadDesigners();
 
 async function viewPortfolio(designerId) {
 
-  const res = await fetch(`http://localhost:5000/api/designer/portfolio/${designerId}`);
+  const res = await fetch(`/api/designer/portfolio/${designerId}`);
   const data = await res.json();
 
   const container = document.getElementById("portfolioContainer");
@@ -911,7 +911,7 @@ async function viewPortfolio(designerId) {
 
     const card = `
   <div style="margin-bottom:20px; display:flex; gap:15px; align-items:center;">
-  <img src="http://localhost:5000/uploads/${p.image}" 
+  <img src="/uploads/${p.image}" 
        style="width:200px; height:150px; object-fit:cover; border-radius:10px;">
 
   <div>
@@ -997,7 +997,7 @@ async function submitRequest(){
   msg.textContent = "Sending request...";
 
   try {
-    const res = await fetch("http://localhost:5000/api/customer/requests", {
+    const res = await fetch("/api/customer/requests", {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + token

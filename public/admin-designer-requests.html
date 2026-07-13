@@ -472,7 +472,7 @@ tbody tr:nth-child(5){ animation-delay: 0.25s; }
 const token = localStorage.getItem("token");
 
 async function loadDesigners(){
-  const res = await fetch("http://localhost:5000/api/admin/users", {
+  const res = await fetch("/api/admin/users", {
     headers:{ Authorization:"Bearer "+token }
   });
 
@@ -513,7 +513,7 @@ setTimeout(()=>{
 }, 50);
 
 async function approve(id){
-  await fetch(`http://localhost:5000/api/admin/users/${id}/verify`,{
+  await fetch(`/api/admin/users/${id}/verify`,{
     method:"PATCH",
     headers:{
       "Content-Type":"application/json",
@@ -526,7 +526,7 @@ async function approve(id){
 }
 
 async function reject(id){
-  await fetch(`http://localhost:5000/api/admin/users/${id}/verify`,{
+  await fetch(`/api/admin/users/${id}/verify`,{
     method:"PATCH",
     headers:{
       "Content-Type":"application/json",

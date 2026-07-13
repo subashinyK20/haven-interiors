@@ -683,7 +683,7 @@ const projectId = localStorage.getItem("activeProjectId");
 async function loadMessages(){
 if (!selectedDesignerId) return;
   const res = await fetch(
-    `http://localhost:5000/api/messages/${selectedDesignerId}`,
+    `/api/messages/${selectedDesignerId}`,
     {
       headers: { Authorization: "Bearer " + token }
     }
@@ -732,7 +732,7 @@ console.log("Selected Designer:", selectedDesignerId);
 console.log("Message Text:", text);
   if(!text) return;
 
-  const res = await fetch("http://localhost:5000/api/messages", {
+  const res = await fetch("/api/messages", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -756,7 +756,7 @@ console.log("Message Text:", text);
 }
 
 async function loadDesigners() {
-  const res = await fetch("http://localhost:5000/api/designer/all", {
+  const res = await fetch("/api/designer/all", {
     headers: { Authorization: "Bearer " + token }
   });
 
@@ -778,9 +778,9 @@ if (designer.profileImage) {
 
   // 🔥 HANDLE ALL CASES
   if (img.includes("uploads")) {
-    imgSrc = "http://localhost:5000/" + img;
+    imgSrc = "/" + img;
   } else {
-    imgSrc = "http://localhost:5000/uploads/" + img;
+    imgSrc = "/uploads/" + img;
   }
 
   console.log("FINAL IMAGE URL:", imgSrc); // ✅ DEBUG
@@ -809,9 +809,9 @@ if (designer.profileImage) {
   let img = designer.profileImage.replace(/\\/g, "/");
 
   if (img.includes("uploads")) {
-    headerSrc = "http://localhost:5000/" + img;
+    headerSrc = "/" + img;
   } else {
-    headerSrc = "http://localhost:5000/uploads/" + img;
+    headerSrc = "/uploads/" + img;
   }
 }
 

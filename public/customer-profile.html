@@ -637,7 +637,7 @@ function toggleSidebar(){
 async function loadProfile() {
   const token = localStorage.getItem("token");
 
-  const res = await fetch("http://localhost:5000/api/customer/profile", {
+  const res = await fetch("/api/customer/profile", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -654,7 +654,7 @@ async function loadProfile() {
   document.getElementById("address").value = user.address || "";
   if (user.profileImage) {
   document.getElementById("profileImage").src =
-    "http://localhost:5000/uploads/" + user.profileImage;
+    "/uploads/" + user.profileImage;
 } else {
   document.getElementById("profileImage").src =
     "https://via.placeholder.com/200";
@@ -686,7 +686,7 @@ async function saveProfile() {
   msg.textContent = "Updating...";
   msg.className = "status-msg loading";
 
-  const res = await fetch("http://localhost:5000/api/customer/profile", {
+  const res = await fetch("/api/customer/profile", {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${token}`

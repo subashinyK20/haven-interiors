@@ -626,7 +626,7 @@ const token = localStorage.getItem("token");
 async function loadPayments() {
 
   const res = await fetch(
-  "http://localhost:5000/api/designer/earnings",
+  "/api/designer/earnings",
     {
       headers: {
         Authorization: "Bearer " + token
@@ -709,7 +709,7 @@ async function requestWithdrawal(){
 
   const amount = prompt("Enter withdrawal amount:");
 
-  const res = await fetch("http://localhost:5000/api/designer/withdraw", {
+  const res = await fetch("/api/designer/withdraw", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

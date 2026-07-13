@@ -688,7 +688,7 @@ for (let i = 0; i < files.length; i++) {
   formData.append("referenceImages", files[i]);
 }
 
-const res = await fetch("http://localhost:5000/api/customer/requests", {
+const res = await fetch("/api/customer/requests", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + token
@@ -728,7 +728,7 @@ async function loadMyRequests(){
   if(!token) return;
 
   const res = await fetch(
-    "http://localhost:5000/api/customer/requests",
+    "/api/customer/requests",
     {
       headers:{
         Authorization: "Bearer " + token
@@ -793,7 +793,7 @@ async function assignDesigner(requestId, designerId){
   const token = localStorage.getItem("token");
 
   const res = await fetch(
-    `http://localhost:5000/api/customer/requests/${requestId}/assign`,
+    `/api/customer/requests/${requestId}/assign`,
     {
       method: "PATCH",
       headers:{

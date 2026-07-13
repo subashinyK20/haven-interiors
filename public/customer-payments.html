@@ -612,7 +612,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
 
-    const res = await fetch("http://localhost:5000/api/payments/customer", {
+    const res = await fetch("/api/payments/customer", {
       headers: {
         Authorization: "Bearer " + token
       }
@@ -678,7 +678,7 @@ async function payNow(paymentId) {
 
   try {
     const res = await fetch(
-      "http://localhost:5000/api/payments/pay/" + paymentId,
+      "/api/payments/pay/" + paymentId,
       {
         method: "PATCH",
         headers: {
@@ -699,10 +699,10 @@ async function payNow(paymentId) {
 
 </script>
 
-<script src="http://localhost:5000/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
 
 <script>
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 // Get user ID from token
 const userData = JSON.parse(atob(token.split('.')[1]));

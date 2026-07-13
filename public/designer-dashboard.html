@@ -595,7 +595,7 @@ const sidebar = document.getElementById("sidebar");
 async function loadDashboardData() {
   const token = localStorage.getItem("token");
 
-  const res = await fetch("http://localhost:5000/api/designer/dashboard", {
+  const res = await fetch("/api/designer/dashboard", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -611,7 +611,7 @@ async function loadDashboardData() {
 async function loadAssignedRequests() {
   const token = localStorage.getItem("token");
 
-  const reqRes = await fetch("http://localhost:5000/api/designer/requests", {
+  const reqRes = await fetch("/api/designer/requests", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -619,7 +619,7 @@ async function loadAssignedRequests() {
 
   const requests = await reqRes.json();
 
-  const revRes = await fetch("http://localhost:5000/api/reviews/designer", {
+  const revRes = await fetch("/api/reviews/designer", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -679,7 +679,7 @@ function toggleSidebar(){
 async function loadRecentMessages() {
   const token = localStorage.getItem("token");
 
-  const res = await fetch("http://localhost:5000/api/designer/messages", {
+  const res = await fetch("/api/designer/messages", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -706,7 +706,7 @@ async function loadRecentMessages() {
     `;
   });
 }
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 socket.on("newNotification", (data) => {
   loadRecentMessages();

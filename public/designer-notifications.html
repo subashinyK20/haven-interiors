@@ -548,7 +548,7 @@ async function markRead(btn, id){
   const item = btn.parentElement;
 
   try {
-    const res = await fetch(`http://localhost:5000/api/notifications/${id}/read`, {
+    const res = await fetch(`/api/notifications/${id}/read`, {
       method: "PATCH",
       headers: {
         Authorization: "Bearer " + token
@@ -577,7 +577,7 @@ async function markRead(btn, id){
 
 async function markAll() {
   try {
-    const res = await fetch("http://localhost:5000/api/notifications/mark-all-read", {
+    const res = await fetch("/api/notifications/mark-all-read", {
       method: "PATCH",
       headers: {
         Authorization: "Bearer " + token
@@ -635,7 +635,7 @@ const user = JSON.parse(localStorage.getItem("user"));
 // Load existing notifications
 async function loadNotifications() {
   try {
-    const res = await fetch("http://localhost:5000/api/notifications", {
+    const res = await fetch("/api/notifications", {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -687,7 +687,7 @@ item.dataset.id = notification._id;
 }
 
 // Socket connection
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 if (user && user._id) {
   socket.emit("join", user._id);

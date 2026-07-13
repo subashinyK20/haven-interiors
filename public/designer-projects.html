@@ -685,11 +685,11 @@ input[type="text"]:hover {
   </div>
 
 </div>
-<script src="http://localhost:5000/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
 <script>
 const sidebar = document.getElementById("sidebar");
 // ===== REAL TIME SOCKET CONNECTION =====
-const socket = io("http://localhost:5000");
+const socket = io("");
 
 const user = JSON.parse(localStorage.getItem("user"));
 
@@ -730,7 +730,7 @@ async function loadAcceptedProject() {
   const token = localStorage.getItem("token");
 
   const res = await fetch(
-    "http://localhost:5000/api/designer/requests",
+    "/api/designer/requests",
     {
       headers: {
         Authorization: "Bearer " + token
@@ -772,7 +772,7 @@ async function loadProject() {
   const token = localStorage.getItem("token");
 
   const res = await fetch(
-    `http://localhost:5000/api/designer/project/${projectId}`,
+    `/api/designer/project/${projectId}`,
     {
       headers: { Authorization: `Bearer ${token}` }
     }
@@ -786,7 +786,7 @@ async function loadProject() {
 const img = document.getElementById("projectImage");
 
 if (project.referenceImages && project.referenceImages.length > 0) {
-  img.src = `http://localhost:5000/uploads/${project.referenceImages[0]}`;
+  img.src = `/uploads/${project.referenceImages[0]}`;
 } else {
   img.src = "https://via.placeholder.com/150";
 }
@@ -832,7 +832,7 @@ if (selectedStatus === "Planning") {
 }
 
   const res = await fetch(
-    `http://localhost:5000/api/designer/requests/${projectId}/status`,
+    `/api/designer/requests/${projectId}/status`,
     {
       method: "PATCH",
       headers: {
@@ -887,7 +887,7 @@ function uploadDeliverable(){
     `;
     timeline.prepend(li);
     fetch(
-  `http://localhost:5000/api/designer/requests/${projectId}/deliverable`,
+  `/api/designer/requests/${projectId}/deliverable`,
   {
     method: "PATCH",
     headers: {
